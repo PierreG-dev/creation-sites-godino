@@ -19,9 +19,9 @@ export const CONTACT = {
   responsable: 'Pierre Godino',
   statut: 'entrepreneur individuel',
   siret: '850 759 762 00014',
-  telephone: '07 57 69 06 71',
-  telephoneHref: 'tel:+33757690671',
-  telephoneIntl: '+33757690671',
+  telephone: '07 67 24 99 80',
+  telephoneHref: 'tel:+33767249980',
+  telephoneIntl: '+33767249980',
   email: process.env.SITE_EMAIL || 'contact@creation-sites-godino.fr',
   delaiReponse: 'Sous 24h',
 } as const
