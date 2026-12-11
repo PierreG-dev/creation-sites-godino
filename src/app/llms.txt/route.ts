@@ -1,5 +1,5 @@
 import { getPublishedCityPages } from '@/data/cities'
-import { MENSUEL_MINIMUM, TARIF } from '@/data/tarif'
+import { LANCEMENT, LANCEMENT_ACTIF, MENSUEL_MINIMUM, MENTION_LANCEMENT, TARIF } from '@/data/tarif'
 import { CONTACT, SITE_NAME, SITE_URL, ZONE_PHRASE } from '@/lib/site'
 
 // Résumé du site pour les LLM (https://llmstxt.org). Généré depuis la config
@@ -25,7 +25,8 @@ export function GET() {
 
 - **Création du site** : offerte.
 - **Mensuel** : ${TARIF.mensuel} € par mois. TVA non applicable, art. 293 B du CGI.
-- **Compris** : hébergement, nom de domaine, certificat HTTPS, sauvegarde chaque jour, mises à jour, sécurité, référencement Google de base (sans promesse de position), modifications à la demande dans la limite du raisonnable.
+${LANCEMENT_ACTIF ? `- **Lancement** : ${MENTION_LANCEMENT} Places restantes : ${LANCEMENT.placesRestantes}.
+` : ''}- **Compris** : hébergement, nom de domaine, certificat HTTPS, sauvegarde chaque jour, mises à jour, sécurité, référencement Google de base (sans promesse de position), modifications à la demande dans la limite du raisonnable.
 - **Avant la mise en ligne** : le client voit son site. S'il ne lui convient pas, il ne doit rien.
 - **Parrainage** : chaque client recommandé fait baisser le mensuel de ${TARIF.baisseParClient} €, jusqu'à ${MENSUEL_MINIMUM} €.
 - **Conditions du contrat** : détaillées sur [la formule](${SITE_URL}/offre).

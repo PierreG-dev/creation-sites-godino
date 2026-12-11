@@ -3,7 +3,17 @@ import Link from 'next/link'
 import type { Realisation } from '@/data/realisations'
 import { ButtonLink, StepWindow } from './ui'
 import { Wave, type Fond } from './Wave'
-import { GRILLE_PARRAINAGE, MENSUEL_MINIMUM, MENTION_TVA, TARIF, euros } from '@/data/tarif'
+import {
+  GRILLE_PARRAINAGE,
+  LANCEMENT,
+  LANCEMENT_ACTIF,
+  MENSUEL_MINIMUM,
+  MENTION_TVA,
+  PLACES_RESTANTES,
+  TARIF,
+  TARIF_NORMAL,
+  euros,
+} from '@/data/tarif'
 import { testimonials } from '@/data/testimonials'
 import type { FAQ } from '@/data/faq'
 import { GOOGLE_REVIEWS } from '@/lib/site'
@@ -20,14 +30,24 @@ export function PriceCard() {
   return (
     <div className="w-full max-w-[520px] rounded-md border-2 border-orange bg-encre px-6 py-7 text-creme sm:p-10">
       <p className="m-0 text-[14px] font-semibold text-gris-clair sm:text-[15px]">
-        Un seul prix, tout compris
+        {LANCEMENT_ACTIF ? 'Tarif de lancement, garanti à vie' : 'Un seul prix, tout compris'}
       </p>
-      <p className="mt-[10px] flex items-baseline gap-2 sm:mt-[14px]">
+      <p className="mt-[10px] flex flex-wrap items-baseline gap-x-2 sm:mt-[14px]">
         <span className="text-[64px] font-extrabold leading-none tracking-titre-2 sm:text-[76px]">
           {euros(TARIF.mensuel)}
         </span>
         <span className="text-[18px] font-medium text-gris-clair sm:text-[20px]">par mois</span>
+        {LANCEMENT_ACTIF && (
+          <span className="text-[18px] font-medium text-gris-clair sm:text-[20px]">
+            au lieu de <s>{euros(TARIF_NORMAL.mensuel)}</s>
+          </span>
+        )}
       </p>
+      {LANCEMENT_ACTIF && (
+        <p className="mt-3 inline-block rounded bg-orange px-[10px] py-1 text-[14px] font-semibold text-blanc sm:text-[15px]">
+          {PLACES_RESTANTES} sur {LANCEMENT.places}
+        </p>
+      )}
       <p className="mt-2 font-semibold sm:mt-[10px]">Création du site offerte</p>
       <p className="mt-[2px] text-[15px] font-semibold text-orange-clair sm:mt-1 sm:text-[16px]">
         Jusqu&apos;à {euros(MENSUEL_MINIMUM)} avec le parrainage
@@ -339,6 +359,7 @@ function CtaBandSection() {
         </h2>
         <p className="mt-3 sm:mt-[14px] sm:text-[20px]">
           Création offerte, puis {euros(TARIF.mensuel)} par mois, tout compris.
+          {LANCEMENT_ACTIF && <> {PLACES_RESTANTES} à ce tarif.</>}
         </p>
         <ButtonLink href="/contact" variant="clair" bloc className="mt-6 sm:mt-8 sm:px-7">
           Demander mon site

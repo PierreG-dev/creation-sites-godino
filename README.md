@@ -22,7 +22,7 @@ npm run dev
 | Quoi | Fichier |
 |---|---|
 | Coordonnées, nom, SIRET, fiche Google, URL du site | `src/lib/site.ts` |
-| Prix, baisse par parrainage, nombre de paliers | `src/data/tarif.ts` |
+| Prix, tarif de lancement (places restantes), baisse par parrainage, paliers | `src/data/tarif.ts` |
 | Avis Google (réels uniquement, sans retouche) | `src/data/testimonials.ts` |
 | Réalisations | `src/data/realisations.ts` |
 | Pages ville | `src/data/cities.ts` |

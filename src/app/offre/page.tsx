@@ -3,7 +3,15 @@ import { Database, Globe, Lock, Pen, RefreshCw, Search, Server, ShieldCheck } fr
 import { Wave } from '@/components/lanterne/Wave'
 import { ButtonLink, Eclaire, EclaireSombre, IconTile, SectionTitle } from '@/components/lanterne/ui'
 import { CtaBand, ReferralGridSombre, Steps, type Etape } from '@/components/lanterne/blocks'
-import { MENSUEL_MINIMUM, MENTION_TVA, TARIF, euros } from '@/data/tarif'
+import {
+  LANCEMENT_ACTIF,
+  MENSUEL_MINIMUM,
+  MENTION_LANCEMENT,
+  MENTION_TVA,
+  PLACES_RESTANTES,
+  TARIF,
+  euros,
+} from '@/data/tarif'
 import { businessJsonLd } from '@/lib/jsonld'
 import { SITE_URL, pageSocialMetadata } from '@/lib/site'
 
@@ -75,8 +83,7 @@ const CONTRAT = [
     dt: 'Avant la mise en ligne',
     dd: "Vous voyez votre site. S'il ne vous convient pas, vous ne devez rien.",
   },
-  { dt: 'Engagement', dd: '12 mois, à partir de la mise en ligne.' },
-  {
+  { dt: 'Engagement', dd: '12 mois, à partir de la mise en ligne.' },  {
     dt: 'Après 12 mois',
     dd: 'Le mensuel continue mois par mois. Vous arrêtez quand vous voulez, sans frais.',
   },
@@ -128,6 +135,11 @@ export default function OffrePage() {
           <p className="mt-[14px] text-[18px] text-gris sm:mt-[18px] sm:text-[20px]">
             La création du site est offerte. Le mensuel couvre tout le reste.
           </p>
+          {LANCEMENT_ACTIF && (
+            <p className="mt-3 font-semibold sm:mt-4 sm:text-[18px]">
+              {MENTION_LANCEMENT} <Eclaire>{PLACES_RESTANTES}.</Eclaire>
+            </p>
+          )}
           <ButtonLink href="/contact" bloc className="mt-6 sm:mt-8">
             Demander mon site
           </ButtonLink>
