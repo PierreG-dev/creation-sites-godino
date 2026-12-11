@@ -6,6 +6,7 @@ import { CtaBand, ReferralGridSombre, Steps, type Etape } from '@/components/lan
 import {
   LANCEMENT_ACTIF,
   MENSUEL_MINIMUM,
+  MENTION_CREATEUR,
   MENTION_LANCEMENT,
   MENTION_TVA,
   PLACES_RESTANTES,
@@ -83,7 +84,9 @@ const CONTRAT = [
     dt: 'Avant la mise en ligne',
     dd: "Vous voyez votre site. S'il ne vous convient pas, vous ne devez rien.",
   },
-  { dt: 'Engagement', dd: '12 mois, à partir de la mise en ligne.' },  {
+  { dt: 'Engagement', dd: '12 mois, à partir de la mise en ligne.' },
+  { dt: 'Vous vous lancez', dd: MENTION_CREATEUR },
+  {
     dt: 'Après 12 mois',
     dd: 'Le mensuel continue mois par mois. Vous arrêtez quand vous voulez, sans frais.',
   },

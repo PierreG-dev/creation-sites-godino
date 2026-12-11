@@ -24,6 +24,15 @@ export const LANCEMENT_ACTIF: boolean = LANCEMENT.placesRestantes > 0
 export const TARIF: { mensuel: number; baisseParClient: number; paliers: number } =
   LANCEMENT_ACTIF ? LANCEMENT : TARIF_NORMAL
 
+// Geste pour les créateurs d'entreprise : premiers mois sans mensuel.
+// Volontairement discret : une ligne du contrat sur /offre, rien dans les heros.
+export const CREATEUR = {
+  moisOfferts: 3,
+  ancienneteMaxMois: 12, // entreprise immatriculée depuis moins de 12 mois
+} as const
+
+export const MENTION_CREATEUR = `Les ${CREATEUR.moisOfferts} premiers mois sont offerts si votre entreprise a moins d'un an.`
+
 export const MENTION_TVA = 'TVA non applicable, art. 293 B du CGI.'
 
 export function euros(montant: number): string {
