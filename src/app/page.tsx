@@ -180,10 +180,10 @@ export default function HomePage() {
                 Quelques sites que j&apos;ai <Eclaire>créés</Eclaire>.
               </>
             }
-            subtitle="Des entreprises du Tarn-et-Garonne et des alentours."
+            subtitle="Quelques sites que j'ai créés."
           />
           <div className="mt-7 flex flex-col gap-[14px] sm:mt-14 sm:grid sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] sm:gap-5">
-            {realisations.map((r) => (
+            {realisations.slice(0, 3).map((r) => (
               <RealisationCard key={r.slug} r={r} />
             ))}
           </div>

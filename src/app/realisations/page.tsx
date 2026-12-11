@@ -6,7 +6,7 @@ import { SITE_URL, pageSocialMetadata } from '@/lib/site'
 
 const TITLE = 'Réalisations : sites créés dans le Tarn-et-Garonne et alentours'
 const DESCRIPTION =
-  "Quelques sites que j'ai créés, avec ce qu'ils contiennent : Garage Brincat à Castelsarrasin, Dr Jérôme Misino à Agen, AB Nature à Graulhet."
+  "Quelques sites que j'ai créés, avec ce qu'ils contiennent : Garage Brincat à Castelsarrasin, LEARN (ma plateforme de formation), Dr Jérôme Misino à Agen, AB Nature à Graulhet."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +26,7 @@ export default function RealisationsPage() {
           <p className="mt-4 text-[18px] text-gris sm:mt-5 sm:text-[20px]">
             Quelques sites que j&apos;ai créés, avec ce qu&apos;ils contiennent.
           </p>
-          <div className="mt-8 flex flex-col gap-[14px] sm:mt-12 sm:grid sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] sm:gap-5">
+          <div className="mt-8 flex flex-col gap-[14px] sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5">
             {realisations.map((r) => (
               <RealisationCard key={r.slug} r={r} titre="h2" lien />
             ))}

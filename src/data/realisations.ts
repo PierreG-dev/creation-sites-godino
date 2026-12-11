@@ -23,11 +23,21 @@ export const realisations: Realisation[] = [
     capture: '/images/realisations/garage-brincat.webp',
   },
   {
+    // Mon propre site de formateur, présenté comme tel.
+    slug: 'learn',
+    nom: 'LEARN',
+    contexte: 'Mon activité de formateur en développement web',
+    description:
+      "Site de présentation pour les écoles, et plateforme d'exercices, de quiz et d'examens pour les apprenants.",
+    href: 'https://www.learn.pierre-godino.com',
+    capture: '/images/realisations/learn.webp',
+  },
+  {
     slug: 'dr-misino',
     nom: 'Dr Jérôme Misino',
     contexte: 'Médecin, Agen (47)',
     description: 'Site vitrine avec un espace où les patients posent leurs questions.',
-    href: 'https://dr-misino-orthodontie-agen.fr',
+    horsLigne: true,
     capture: '/images/realisations/dr-misino.webp',
   },
   {
