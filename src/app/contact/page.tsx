@@ -3,12 +3,12 @@ import { ContactForm, MessageEnvoye } from '@/components/ContactForm'
 import { Email, Telephone } from '@/components/Coordonnees'
 import { Wave } from '@/components/lanterne/Wave'
 import { Eclaire, GoogleRating } from '@/components/lanterne/ui'
-import { TARIF } from '@/data/tarif'
+import { PRIX_META } from '@/data/tarif'
 import { CONTACT, SITE_URL, pageSocialMetadata } from '@/lib/site'
 import { createFormToken } from '@/lib/form-guard'
 
 const TITLE = 'Contact : demander mon site'
-const DESCRIPTION = `Parlez-moi de votre activité. Réponse sous 24h. Création du site offerte, puis ${TARIF.mensuel} € par mois tout compris.`
+const DESCRIPTION = `Parlez-moi de votre activité. Réponse sous 24h. Création du site offerte, puis ${PRIX_META}, tout compris.`
 
 export const metadata: Metadata = {
   title: TITLE,

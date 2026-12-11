@@ -1,4 +1,4 @@
-import { TARIF } from '@/data/tarif'
+import { LANCEMENT_ACTIF, MENTION_LANCEMENT, TARIF } from '@/data/tarif'
 import { AREA_SERVED, CONTACT, SITE_NAME, SITE_URL } from '@/lib/site'
 
 // JSON-LD de l'accueil et de /offre. Téléphone gardé pour le référencement
@@ -25,8 +25,9 @@ export function offerJsonLd() {
   return {
     '@type': 'Offer',
     name: 'Site internet créé et entretenu',
-    description:
-      'Création du site offerte. Hébergement, nom de domaine, HTTPS, sauvegardes, mises à jour, sécurité, référencement de base et modifications compris.',
+    description: `Création du site offerte. Hébergement, nom de domaine, HTTPS, sauvegardes, mises à jour, sécurité, référencement de base et modifications compris.${
+      LANCEMENT_ACTIF ? ` ${MENTION_LANCEMENT}` : ''
+    }`,
     url: `${SITE_URL}/offre`,
     price: TARIF.mensuel,
     priceCurrency: 'EUR',

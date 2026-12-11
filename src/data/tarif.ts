@@ -39,12 +39,14 @@ export function euros(montant: number): string {
   return `${montant} €`
 }
 
-export const MENTION_LANCEMENT = `Tarif de lancement garanti à vie pour les ${LANCEMENT.places} premiers clients, au lieu de ${euros(TARIF_NORMAL.mensuel)}.`
+// Pas de compteur de places affiché : `placesRestantes` ne sert qu'à basculer
+// vers le tarif normal.
+export const MENTION_LANCEMENT = `Tarif garanti à vie pour mes ${LANCEMENT.places} premiers clients. Ensuite, le mensuel passe à ${euros(TARIF_NORMAL.mensuel)}.`
 
-export const PLACES_RESTANTES =
-  LANCEMENT.placesRestantes > 1
-    ? `Plus que ${LANCEMENT.placesRestantes} places`
-    : "Plus qu'une place"
+// Prix pour les metadatas (descriptions, JSON-LD), qui précisent le tarif de lancement.
+export const PRIX_META = LANCEMENT_ACTIF
+  ? `${euros(TARIF.mensuel)} par mois (tarif de lancement, garanti à vie)`
+  : `${euros(TARIF.mensuel)} par mois`
 
 export interface PalierParrainage {
   clients: number

@@ -13,7 +13,7 @@ import {
 } from '@/data/cities'
 import { getRealisation } from '@/data/realisations'
 import { testimonials } from '@/data/testimonials'
-import { TARIF } from '@/data/tarif'
+import { PRIX_META } from '@/data/tarif'
 import { getArticleBySlug } from '@/lib/blog-store'
 import { GOOGLE_REVIEWS, SITE_URL, pageSocialMetadata } from '@/lib/site'
 import type { Article } from '@/types/blog'
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Page introuvable', robots: { index: false, follow: false } }
   }
   const title = cityTitle(city)
-  const description = cityDescription(city, TARIF.mensuel)
+  const description = cityDescription(city, PRIX_META)
   const path = `/creation-site-internet/${city.slug}`
   return {
     title,

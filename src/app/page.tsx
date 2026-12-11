@@ -23,13 +23,13 @@ import {
 } from '@/components/lanterne/blocks'
 import { faqs } from '@/data/faq'
 import { realisations } from '@/data/realisations'
-import { TARIF, euros } from '@/data/tarif'
+import { PRIX_META, TARIF, euros } from '@/data/tarif'
 import { businessJsonLd } from '@/lib/jsonld'
 import { Email, Telephone } from '@/components/Coordonnees'
 import { CONTACT, SITE_URL, ZONE_PHRASE, pageSocialMetadata } from '@/lib/site'
 
 const TITLE = 'Lanterne Web, création de sites à Montauban et dans le Tarn-et-Garonne'
-const DESCRIPTION = `Je crée des sites pour les entreprises de Montauban et du Tarn-et-Garonne. Création offerte, puis ${TARIF.mensuel} € par mois : hébergement, domaine, sauvegardes et modifications compris.`
+const DESCRIPTION = `Je crée des sites pour les entreprises de Montauban et du Tarn-et-Garonne. Création offerte, puis ${PRIX_META}, tout compris.`
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

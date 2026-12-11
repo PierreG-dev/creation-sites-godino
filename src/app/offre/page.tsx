@@ -9,7 +9,7 @@ import {
   MENTION_CREATEUR,
   MENTION_LANCEMENT,
   MENTION_TVA,
-  PLACES_RESTANTES,
+  PRIX_META,
   TARIF,
   euros,
 } from '@/data/tarif'
@@ -17,7 +17,7 @@ import { businessJsonLd } from '@/lib/jsonld'
 import { SITE_URL, pageSocialMetadata } from '@/lib/site'
 
 const TITLE = `La formule : ${TARIF.mensuel} € par mois, création du site offerte`
-const DESCRIPTION = `Création du site offerte, puis ${TARIF.mensuel} € par mois. Hébergement, nom de domaine, HTTPS, sauvegardes, mises à jour, sécurité et modifications compris. Parrainage jusqu'à ${MENSUEL_MINIMUM} €.`
+const DESCRIPTION = `Création du site offerte, puis ${PRIX_META}. Hébergement, nom de domaine, HTTPS, sauvegardes, mises à jour, sécurité et modifications compris. Parrainage jusqu'à ${MENSUEL_MINIMUM} €.`
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Lanterne Web` },
@@ -140,7 +140,7 @@ export default function OffrePage() {
           </p>
           {LANCEMENT_ACTIF && (
             <p className="mt-3 font-semibold sm:mt-4 sm:text-[18px]">
-              {MENTION_LANCEMENT} <Eclaire>{PLACES_RESTANTES}.</Eclaire>
+              {MENTION_LANCEMENT}
             </p>
           )}
           <ButtonLink href="/contact" bloc className="mt-6 sm:mt-8">

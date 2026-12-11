@@ -1,5 +1,5 @@
 import { getPublishedCityPages } from '@/data/cities'
-import { LANCEMENT, LANCEMENT_ACTIF, MENSUEL_MINIMUM, MENTION_CREATEUR, MENTION_LANCEMENT, TARIF } from '@/data/tarif'
+import { LANCEMENT_ACTIF, MENSUEL_MINIMUM, MENTION_CREATEUR, MENTION_LANCEMENT, PRIX_META, TARIF } from '@/data/tarif'
 import { CONTACT, SITE_NAME, SITE_URL, ZONE_PHRASE } from '@/lib/site'
 
 // Résumé du site pour les LLM (https://llmstxt.org). Généré depuis la config
@@ -11,7 +11,7 @@ export function GET() {
 
   const body = `# ${SITE_NAME} : création de sites
 
-> ${ZONE_PHRASE} La création du site est offerte, puis ${TARIF.mensuel} € par mois, tout compris.
+> ${ZONE_PHRASE} La création du site est offerte, puis ${PRIX_META}, tout compris.
 
 ## À propos
 
@@ -25,7 +25,7 @@ export function GET() {
 
 - **Création du site** : offerte.
 - **Mensuel** : ${TARIF.mensuel} € par mois. TVA non applicable, art. 293 B du CGI.
-${LANCEMENT_ACTIF ? `- **Lancement** : ${MENTION_LANCEMENT} Places restantes : ${LANCEMENT.placesRestantes}.
+${LANCEMENT_ACTIF ? `- **Lancement** : ${MENTION_LANCEMENT}
 ` : ''}- **Compris** : hébergement, nom de domaine, certificat HTTPS, sauvegarde chaque jour, mises à jour, sécurité, référencement Google de base (sans promesse de position), modifications à la demande dans la limite du raisonnable.
 - **Avant la mise en ligne** : le client voit son site. S'il ne lui convient pas, il ne doit rien.
 - **Création d'entreprise** : ${MENTION_CREATEUR}

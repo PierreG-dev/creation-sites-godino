@@ -83,6 +83,6 @@ export function cityTitle(c: CityPage): string {
   return `Création de site internet à ${c.name} (${c.departement})`
 }
 
-export function cityDescription(c: CityPage, mensuel: number): string {
-  return `Je crée des sites pour les entreprises de ${c.name}. Création offerte, puis ${mensuel} € par mois : hébergement, nom de domaine, sauvegardes et modifications compris.`
+export function cityDescription(c: CityPage, prix: string): string {
+  return `Je crée des sites pour les entreprises de ${c.name}. Création offerte, puis ${prix}, tout compris.`
 }
