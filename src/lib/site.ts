@@ -27,9 +27,9 @@ export const CONTACT = {
 } as const
 
 export const GOOGLE_REVIEWS = {
-  url: 'https://share.google/28myp084LnBAvTD4m',
+  url: 'https://share.google/6rMmR9eVHfHuULrF0',
   note: 5,
-  nombre: 3,
+  nombre: 5,
 } as const
 
 // Suit le domaine du site : gestion.lanterneweb.fr une fois SITE_URL basculé.

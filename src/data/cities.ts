@@ -60,7 +60,6 @@ export const CITY_PAGES: CityPage[] = [
     published: true,
     intro: "Agen, préfecture du Lot-et-Garonne, compte des professions libérales, des commerces et des artisans qui ont besoin d'être trouvés en ligne. J'y ai créé le site d'un médecin, avec un espace où les patients posent leurs questions. C'est un exemple de ce qu'un site peut faire en plus d'une page de présentation.",
     realisation: 'dr-misino',
-    testimonial: 3,
   },
   {
     slug: 'cahors',
